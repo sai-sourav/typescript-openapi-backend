@@ -89,6 +89,19 @@ components:
         - status
         - createdAt
 
+    LoanListRequest:
+      type: object
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+      required:
+        - page
+        - limit
+
     CreateLoanRequest:
       type: object
       properties:
@@ -105,12 +118,18 @@ components:
 
 paths:
   /external/loans/list:
-    get:
+    post:
       tags:
         - External Loans
       summary: List all loans
       description: Returns a list of all external loans
       operationId: listLoans
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoanListRequest"
       responses:
         "200":
           description: Loans retrieved successfully

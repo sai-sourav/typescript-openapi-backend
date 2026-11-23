@@ -1,11 +1,7 @@
-import { Router } from "express";
-import { externalLoansModule } from "./external/loans";
+import { Module } from "../shared/types";
+import { externalModule } from "./external";
 
-const externalRouter = Router();
-
-externalRouter.use(externalLoansModule.prefix, externalLoansModule.routes);
-
-export const externalModule = {
-  routes: externalRouter,
-  prefix: "/external",
-};
+export const modules: Module[] = [
+  externalModule,
+  // Add other modules here
+];
