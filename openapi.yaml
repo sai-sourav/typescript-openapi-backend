@@ -1,0 +1,171 @@
+openapi: 3.0.0
+
+info:
+  title: TypeScript OpenAPI Backend
+  description: REST API for managing external loan operations
+  version: 1.0.0
+  contact:
+    name: API Support
+    email: support@example.com
+
+servers:
+  - url: http://localhost:3000
+    description: Local development server
+  - url: https://api.example.com
+    description: Production server
+
+tags:
+  - name: External Loans
+    description: Operations related to external loan management
+
+components:
+  schemas:
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Operation completed successfully
+        data:
+          type: object
+          description: Response payload
+      required:
+        - success
+        - message
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: An error occurred
+        error:
+          type: string
+          description: Detailed error message or code
+      required:
+        - success
+        - message
+
+    Loan:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 123e4567-e89b-12d3-a456-426614174000
+        amount:
+          type: number
+          format: float
+          example: 50000
+        currency:
+          type: string
+          example: USD
+        status:
+          type: string
+          enum:
+            - pending
+            - active
+            - closed
+            - rejected
+          example: active
+        createdAt:
+          type: string
+          format: date-time
+          example: "2024-01-01T00:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2024-01-02T00:00:00Z"
+      required:
+        - id
+        - amount
+        - currency
+        - status
+        - createdAt
+
+    CreateLoanRequest:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: float
+          example: 50000
+        currency:
+          type: string
+          example: USD
+      required:
+        - amount
+        - currency
+
+paths:
+  /external/loans/list:
+    get:
+      tags:
+        - External Loans
+      summary: List all loans
+      description: Returns a list of all external loans
+      operationId: listLoans
+      responses:
+        "200":
+          description: Loans retrieved successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          $ref: "#/components/schemas/Loan"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /external/loans/create:
+    post:
+      tags:
+        - External Loans
+      summary: Create a new loan
+      description: Creates a new external loan entry
+      operationId: createLoan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLoanRequest"
+      responses:
+        "201":
+          description: Loan created successfully
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      data:
+                        $ref: "#/components/schemas/Loan"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
