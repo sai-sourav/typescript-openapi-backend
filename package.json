@@ -14,7 +14,7 @@
     "generate:client": "npm run generate:types",
     "validate:spec": "openapi-generator-cli validate -i openapi.yaml",
     "docs": "swagger-ui-serve ./openapi.yaml",
-    "prepare": "husky install"
+    "prepare": "husky"
   },
   "keywords": [],
   "author": "",

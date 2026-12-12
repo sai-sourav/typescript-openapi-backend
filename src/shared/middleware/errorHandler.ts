@@ -4,7 +4,7 @@ import { logger } from "../../config/logger";
 export interface ApiError extends Error {
   statusCode?: number;
   code?: string;
-  responseData?: any;
+  responseData?: unknown;
 }
 
 export const errorHandler = (err: ApiError, _req: Request, res: Response, _next: NextFunction) => {

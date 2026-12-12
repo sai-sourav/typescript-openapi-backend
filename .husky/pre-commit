@@ -1,0 +1,17 @@
+echo "Running pre-commit checks..."
+
+echo "Running build check..."
+npm run build 
+if [ $? -ne 0 ]; then
+  echo "Build check failed."
+  exit 1
+fi
+
+echo "Running lint check..."
+npm run lint
+if [ $? -ne 0 ]; then
+  echo "ESLint check failed."
+  exit 1
+fi
+
+echo "Pre-commit checks completed"
