@@ -32,7 +32,7 @@ app.get("/bff/health", (_req, res) => {
 });
 
 modules.forEach((module) => {
-  app.use(`bff/${module.prefix}`, module.routes);
+  app.use(`/bff${module.prefix}`, module.routes);
 });
 
 const PORT = process.env.PORT || 3000;
